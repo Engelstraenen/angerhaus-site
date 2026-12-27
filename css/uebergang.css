@@ -1,0 +1,110 @@
+/* Übergänge der Startseite: Film → 3D → Foto → Diagramm → Handy → Kontakt.
+   Die Abschnitte überlappen sich: Der nächste steht schon still unter dem vorigen, die Brücke läuft darüber.
+   Längen in svh (Scrollweg), gelesen von js/raum.js */
+:root{--film:360;--haus:240;--flug:150;--foto:55;--halt:55;--weg:85;--lesen:35;--hin:75;--voll:90;--aus:85}
+/* iPhone: Bühnen so hoch wie das Bild ohne Adressleiste (lvh), sonst bliebe unten ein Streifen frei; --d hält die unteren Bedienelemente sichtbar */
+:root{--d:calc(100lvh - 100svh)}
+@media(max-width:767px){:root{--film:276;--haus:184;--flug:120;--foto:45;--halt:45;--weg:65;--lesen:25;--hin:60;--voll:70;--aus:65}}
+.film{height:calc(100lvh + (var(--film) + var(--haus) + var(--flug) + var(--foto) + var(--halt) + var(--weg))*1svh);z-index:3;pointer-events:none}
+.film .stage{pointer-events:auto;height:100lvh}
+.film .copy{bottom:calc(clamp(90px,16svh,170px) + var(--d))}.etwahl{bottom:calc(clamp(40px,8vh,90px) + var(--d))}.film .hint{bottom:calc(22px + env(safe-area-inset-bottom) + var(--d))}
+@media(max-width:767px){.film .copy{bottom:calc(96px + env(safe-area-inset-bottom) + var(--d))}.etwahl{bottom:calc(16px + env(safe-area-inset-bottom) + var(--d))}.karte{bottom:calc(122px + env(safe-area-inset-bottom) + var(--d))}}
+.anker{bottom:auto;top:calc((var(--film) + var(--haus))*1svh)}
+.ziel{position:absolute;left:0;top:0}
+
+/* Panel 5 in der Bühne */
+.innen .etwahl,.innen .karte,.innen .haus{opacity:0!important;visibility:hidden!important;transition-duration:.25s}
+.raumfoto{position:absolute;inset:0;z-index:4;visibility:hidden;transform-origin:0 0;pointer-events:none}
+.raumfoto img{width:100%;height:100%;object-fit:cover;display:block}
+.raumfoto::after{content:"";opacity:var(--s,1);position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,30,.55),rgba(10,14,30,.05) 60%)}
+.linien{position:absolute;inset:0;width:100%;height:100%;z-index:5;visibility:hidden;pointer-events:none;overflow:visible}
+.linien polygon{stroke-linejoin:round}
+.film .raumt{max-width:none}.raumt h2{font-size:clamp(46px,6.4vw,112px)}
+.raumt{z-index:6;opacity:0;visibility:hidden}
+.stage.weg{background:none;pointer-events:none}.stage.weg>:not(.raumfoto,.linien){visibility:hidden!important}
+.stage.fertig{visibility:hidden}.stage.fertig *{visibility:hidden!important}
+@media(max-width:767px){.film .raumt{top:calc(116px + env(safe-area-inset-top));bottom:auto}.film .raumt h2{font-size:clamp(44px,12.4vw,54px);line-height:1}.raumfoto::after{background:linear-gradient(180deg,rgba(10,14,30,.62),rgba(10,14,30,0) 55%)}}
+
+/* Panel 7: Rechner liegt schon unter der Bühne */
+.calc{position:relative;z-index:1;margin-top:calc(-100lvh - var(--weg)*1svh);padding:0}
+.calc .ziel{top:calc(var(--weg)*1svh)}
+.calc-h{position:sticky;top:calc(100svh - var(--wh,100svh))}
+.calc-b{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(96px,8vw,130px) clamp(20px,5vw,72px) clamp(48px,6vw,90px);background:var(--paper)}
+.calc-b .in{width:100%}.calc-b .chart{margin-top:44px}
+.calc-h::after{content:"";display:block;height:calc((var(--weg) + var(--lesen))*1svh)}
+.calc::after{content:"";display:block;height:calc(var(--hin)*1svh)}
+.bar{transition:none}.chart span,.chart i{transition:opacity .35s}
+.chart:not(.da) .bar{background:none}.chart:not(.da) span,.chart:not(.da) i{opacity:0}
+.chart.gibt .last{visibility:hidden}
+
+@media(max-width:767px){.calc-b{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:36px}.calc-b .in{gap:26px}.calc-b .lab{margin-top:26px}.calc-b .res{margin-top:14px}.calc-b .chart{height:200px;margin-top:40px}}
+/* Panel 8: Der Balken 2024 wird zum Handy */
+.zh{z-index:2;margin-top:calc((100 + var(--hin))*-1svh);height:calc(100lvh + (var(--hin) + var(--voll) + var(--aus))*1svh);pointer-events:none}
+.zh .ziel{top:calc(var(--hin)*1svh)}
+.zh-b{height:100lvh;background:none;visibility:hidden}.zh.da .zh-b{visibility:visible}
+.zh-g{opacity:0}
+.zh-h{transform:none;background:var(--ultra)}
+.zh-h picture{opacity:var(--b,1)}.zh-h::after{opacity:var(--s,1)}.zh-h figcaption{opacity:var(--c,1)}
+.zh-n{transition:opacity .25s,visibility .25s;opacity:0;visibility:hidden;pointer-events:auto}.zh.links .zh-n{opacity:1;visibility:visible}
+@media(max-width:767px){.zh-n{bottom:calc(20px + env(safe-area-inset-bottom) + var(--d))}}
+@media(max-width:767px),(max-height:500px){.zh.links:not(.voll) .zh-n{opacity:0;visibility:hidden}}
+
+/* Panel 9: Das Bild dockt in der Kontaktspalte an */
+.ct{position:relative;z-index:1;display:block;margin-top:calc(-100lvh - var(--aus)*1svh);padding:0;max-width:none;background:var(--paper)}
+.ct .ziel{top:calc(var(--aus)*1svh)}
+.ct-b{position:sticky;top:0;min-height:100svh;padding:clamp(104px,9vw,150px) clamp(20px,5vw,72px) clamp(60px,6vw,100px)}
+.ct::after{content:"";display:block;height:calc(var(--aus)*1svh)}
+.ct-bild{margin-top:clamp(26px,3vw,48px);width:min(100%,560px);height:clamp(200px,38svh,400px)}
+.ct-bild img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+@media(max-width:767px){.ct-bild{width:100%;height:clamp(170px,30svh,280px);margin-top:22px}}
+@media(max-height:500px) and (min-width:600px){.calc-b{padding-top:74px}.calc-b .chart{height:170px}.calc-b h2{font-size:34px}.calc-b .lab{margin-top:16px}.ct-b{padding-top:80px}.ct-bild{height:150px}.ct h2{font-size:44px}}
+
+/* Bewegung reduzieren: dieselben Panels, ruhig untereinander */
+@media(prefers-reduced-motion:reduce){
+ :root{--flug:20;--foto:20;--halt:60;--weg:0;--lesen:0;--hin:0;--voll:0;--aus:0}
+ .calc,.zh,.ct{margin-top:0}.zh{height:100svh;pointer-events:auto}.zh .zh-b{height:100svh}.zh-b,.zh-n{visibility:visible;opacity:1}.zh-g{opacity:1}
+ .raumfoto,.raumt,.linien{transition:opacity .5s}
+ .ct-bild{display:none}
+}
+
+/* Kopfzeile über Bild und 3D durchsichtig, über Text ein weicher Papierverlauf */
+.hd.light{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hd::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(180deg,var(--paper) 72%,rgba(246,244,239,0));opacity:0;transition:opacity .35s;pointer-events:none}
+.hd.lesen::before{opacity:1}
+.menue-auf .hd::before{opacity:0}
+
+/* Porträt in der Kontaktspalte: liegt im angedockten Rahmen und blendet am Ende über */
+.zh-h .portraet{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 0;opacity:var(--p,0)}
+
+/* Die vier Links stehen auf der Hauswand: rechts etwas dunkler, damit sie lesbar bleiben */
+@media(min-width:768px){.zh-h::after{background:linear-gradient(270deg,rgba(20,22,30,.5),rgba(20,22,30,0) 34%),linear-gradient(180deg,rgba(20,22,30,.5),rgba(20,22,30,0) 55%,rgba(20,22,30,.35))}}
+/* Anfang: Startbild = erstes Bild der 3D-Szene, sie blendet unmerklich darüber */
+.bau{position:absolute;inset:0;display:block}.bau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.bau img.on{opacity:1}
+#haus3d{transition:opacity .7s}.drei #haus3d{opacity:1;visibility:visible}
+.film .stage::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(14,18,34,.50),rgba(14,18,34,.26) 45%,rgba(14,18,34,0));pointer-events:none;transition:opacity .4s}.film .papier.stage:not(.draussen)::before{opacity:0}
+#top .step{transition:none}
+/* Titelgrößen wie im Storyboard: Panel 1 groß in einer Zeile, danach klein unten links neben dem Haus */
+@media(min-width:768px){
+ .film .copy{bottom:calc(clamp(64px,11svh,120px) + var(--d))}
+ #top .step h1{white-space:nowrap;font-size:clamp(46px,7.4vw,136px)}
+ #top .step h2{white-space:nowrap;font-size:clamp(38px,4.5vw,88px);line-height:1.04}
+ #top .step h2,#top .step p,#top .step h1{text-shadow:0 1px 34px rgba(8,12,26,.42)}
+ .film .stage::after{background:radial-gradient(78% 92% at 0% 100%,rgba(8,12,26,.74),rgba(8,12,26,.46) 38%,rgba(8,12,26,0) 72%)}
+}
+@media(max-width:767px){
+ #top .step h1{white-space:nowrap;font-size:clamp(42px,13.2vw,66px)}#top .step h2{white-space:nowrap;font-size:clamp(38px,11.4vw,58px);line-height:1.03}
+ #top .step h1,#top .step h2,#top .step p{text-shadow:0 1px 26px rgba(8,12,26,.45)}
+}
+/* Handy: Während sich die Etagen heben, steht die Überschrift dort, wo gleich die Karte liegt */
+.auftakt{display:none}
+@media(max-width:767px) and (min-height:501px){
+ .auftakt{display:block;position:absolute;z-index:5;left:20px;right:20px;bottom:calc(150px + env(safe-area-inset-bottom) + var(--d));margin:0;font-size:clamp(38px,11.4vw,58px);line-height:1.03;color:var(--ink);opacity:0;transform:translateY(18px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+ .zerlegt.papier:not(.offen) .auftakt{opacity:1;transform:none}
+ .offen .auftakt{transition-duration:.16s}.offen:not(.innen) .karte{transition-delay:.14s}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.film .stage::after{background:linear-gradient(90deg,rgba(10,14,28,.60),rgba(10,14,28,.40) 30%,rgba(10,14,28,0) 58%)}.film .copy{bottom:calc(44px + env(safe-area-inset-bottom) + var(--d))}}
+@media(min-width:768px){.film .copy{max-width:none}.film .copy .step{width:min(66vw,1240px)}.film .copy .step p{max-width:560px}}
+/* kleine Handys: Text tiefer, damit er unter dem Haus bleibt */
+@media(max-width:767px) and (min-height:501px) and (max-height:780px){.film .copy{bottom:calc(58px + env(safe-area-inset-bottom) + var(--d))}.film .copy p{margin-top:12px;font-size:16px}.film .copy .more{margin-top:14px}}
+/* Titel „Zuhause besser.“ steht im Himmel über den Häusern */
+@media(min-width:768px) and (min-height:501px){.zh-h figcaption{top:calc(16% - 5.5% * var(--t))}.zh-h h2{font-size:calc(clamp(44px,3.6vw,60px) + min(5vw,12svh - 56px) * var(--t))}.zh-h img:not(.portraet){object-position:50% 25%}}

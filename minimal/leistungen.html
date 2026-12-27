@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leistungen · ANGERHAUS Immobilien</title>
+<meta name="description" content="Grundstück prüfen, Immobilie verkaufen, Kaufkosten in NRW berechnen. ANGERHAUS Immobilien, Ratingen.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="preload" as="image" href="img/grundstueck-handy-820.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader.woff2" crossorigin>
+<link rel="stylesheet" href="css/stil.css?v=1">
+<script src="js/leistungen.js?v=1" defer></script>
+<script src="js/seite.js?v=1" defer></script>
+</head>
+<body>
+<a class="sprungmarke" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a>
+  <nav aria-label="Hauptmenü"><a href="expose.html">Immobilien</a><a href="leistungen.html" aria-current="page">Leistungen</a><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a class="wert" href="wert.html">Wert ermitteln</a></nav>
+</header>
+<main id="inhalt">
+<section class="auftakt innen"><h1>Vom Grundstück<br>bis zum Schlüssel.</h1><nav class="sprung" aria-label="Auf dieser Seite"><a href="#grundstueck">Grundstück</a><a href="#verkaufen">Verkaufen</a><a href="#kaufen">Kaufen</a></nav></section>
+<figure class="gelaende"><picture><source media="(max-width:700px)" srcset="img/grundstueck-handy-820.webp" width="820" height="656"><img src="img/grundstueck-2000.webp" srcset="img/grundstueck-2000.webp 2000w, img/grundstueck-1000.webp 1000w" sizes="100vw" width="2000" height="1125" alt="Unbebautes Grundstück zwischen Hecken und Wohnhäusern bei tiefer Sonne" fetchpriority="high"></picture></figure>
+<section class="grund" id="grundstueck">
+  <div><h2>Was passt auf Ihr Grundstück?</h2><p>Ziehen Sie an den Maßen. Die Zeichnung rechnet mit 3&nbsp;m Grenzabstand und den Orientierungswerten der Baunutzungsverordnung.</p>
+    <form id="gs">
+      <label class="regler">Breite an der Straße <output id="gbO"></output><input type="range" id="gb" min="12" max="50" value="30"></label>
+      <label class="regler">Tiefe <output id="gtO"></output><input type="range" id="gt" min="18" max="60" value="38"></label>
+      <label class="regler">Vollgeschosse <output id="ggO"></output><input type="range" id="gg" min="1" max="4" value="3"></label>
+      <fieldset><legend>Gebiet laut Bebauungsplan</legend><div class="wahl"><label><input type="radio" name="geb" value="0.4" checked><span>Wohngebiet, GRZ 0,4</span></label><label><input type="radio" name="geb" value="0.6"><span>Mischgebiet, GRZ 0,6</span></label></div></fieldset>
+    </form></div>
+  <div><svg id="gsZ" viewBox="0 0 900 640" role="img" aria-label="Zeichnung von Grundstück und möglichem Baukörper"></svg>
+    <dl><div><dt>Grundstück</dt><dd id="gA"></dd></div><div><dt>Wohnfläche ca.</dt><dd id="gW"></dd></div><div><dt>Wohnungen ca.</dt><dd id="gN"></dd></div></dl>
+    <p class="klein">Erste Orientierung. Verbindlich sind Bebauungsplan oder § 34 BauGB und die Bauvoranfrage bei der Stadt.</p></div>
+</section>
+<section class="ablauf innen" id="verkaufen">
+  <div class="ablauf-kopf"><h2>Verkauft in 16 Wochen. So sieht der Plan aus.</h2><p>Ein typischer Ablauf für eine Eigentumswohnung. Tippen Sie einen Abschnitt an.</p></div>
+  <div class="gantt" id="gantt"></div><div class="gantt-i" id="ganttI" aria-live="polite"></div>
+</section>
+<section class="kauf innen" id="kaufen">
+  <figure><img class="leise" src="img/schluessel-1800.webp" srcset="img/schluessel-1800.webp 1800w, img/schluessel-900.webp 900w" sizes="(max-width:900px) 130vw, 78vw" width="1800" height="1012" alt="Heller Wohnraum mit Esstisch und offener Balkontür" loading="lazy" decoding="async"></figure>
+  <div><h2>Was der Kauf wirklich kostet</h2><p>Zum Kaufpreis kommen in Nordrhein-Westfalen 6,5 % Grunderwerbsteuer sowie Notar und Grundbuch.</p>
+    <label class="regler">Kaufpreis <output id="kpO"></output><input type="range" id="kp" min="200000" max="1200000" step="5000" value="595000"></label>
+    <label class="regler">Eigenkapital <output id="ekO"></output><input type="range" id="ek" min="0" max="600000" step="5000" value="150000"></label>
+    <label class="regler">Sollzins (Beispiel) <output id="szO"></output><input type="range" id="sz" min="2" max="6" step="0.1" value="3.8"></label>
+    <label class="haken"><input type="checkbox" id="mk"><span>Mit Käuferprovision 3,57 %</span></label></div>
+  <div><p class="rate">Monatsrate bei 2 % Tilgung<b class="zahl" id="rate"></b></p><div class="saeule" id="saeule" aria-hidden="true"></div><ul id="kkL"></ul>
+    <p class="klein">Notar und Grundbuch mit 2 % angesetzt. Beispielrechnung, kein Finanzierungsangebot.</p></div>
+</section>
+</main>
+<footer class="fuss innen">
+  <div class="fuss-o">
+    <div><a class="marke" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a><p>Fiktives Maklerbüro in Ratingen.<br>Eine Demo-Seite, keine echten Angebote.</p></div>
+    <nav aria-label="Fußzeile"><a href="index.html#etagen">Haus am Angerbach</a><a href="expose.html">Portfolio-Mappe</a><a href="wert.html">Wertermittlung</a></nav>
+    <nav aria-label="Service"><a href="leistungen.html#grundstueck">Grundstück prüfen</a><a href="leistungen.html#verkaufen">Verkaufen</a><a href="leistungen.html#kaufen">Kaufkosten rechnen</a></nav>
+    <nav aria-label="Büro"><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="rechtliches.html">Impressum und Datenschutz</a></nav>
+  </div>
+  <div class="fuss-u"><p>Google, ImmoScout24, Instagram und LinkedIn: Der Betrieb ist erfunden, deshalb gibt es hier keine Bewertungsnote und keine Profile.</p><a href="../index.html">Zur bewegten Fassung</a></div>
+</footer>
+</body>
+</html>

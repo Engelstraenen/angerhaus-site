@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wertermittlung · ANGERHAUS Immobilien</title>
+<meta name="description" content="Erste Werteinschätzung für Haus oder Wohnung in Ratingen, mit offener Rechnung.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="preload" as="font" type="font/woff2" href="fonts/newsreader.woff2" crossorigin>
+<link rel="stylesheet" href="css/stil.css?v=1">
+<script src="js/orte.js?v=1" defer></script>
+<script src="js/wert.js?v=1" defer></script>
+<script src="js/seite.js?v=1" defer></script>
+</head>
+<body>
+<a class="sprungmarke" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <a class="marke" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a>
+  <nav aria-label="Hauptmenü"><a href="expose.html">Immobilien</a><a href="leistungen.html">Leistungen</a><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a class="wert" href="wert.html" aria-current="page">Wert ermitteln</a></nav>
+</header>
+<main id="inhalt">
+<section class="auftakt innen"><h1>Was ist Ihre Immobilie wert?</h1><p>Hier sehen Sie die Zahl und die ganze Rechnung dahinter.</p></section>
+<div class="wt innen">
+  <form id="wf">
+    <fieldset><legend>Ortsteil</legend><div class="wahl" id="orte"></div></fieldset>
+    <label class="regler">Wohnfläche <output id="wqO"></output><input type="range" id="wq" min="35" max="260" value="120"></label>
+    <fieldset><legend>Baujahr</legend><div class="wahl" id="bj"></div></fieldset>
+    <fieldset><legend>Zustand</legend><div class="wahl" id="zu"></div></fieldset>
+    <fieldset><legend>Energieausweis</legend><div class="wahl" id="en"></div></fieldset>
+    <fieldset><legend>Dabei</legend><div class="wahl" id="ex"></div></fieldset>
+  </form>
+  <aside class="ergebnis" aria-live="polite"><p>Spanne</p><p class="zahl" id="wS"></p><p class="klein" id="wM"></p><div class="treppe" id="treppe"></div><a class="knopf" href="index.html#kontakt">Vor Ort prüfen lassen</a><p class="klein">Alle Quadratmeterpreise und Zuschläge sind Beispielwerte dieser Demo, keine Marktdaten.</p></aside>
+</div>
+<section class="papiere innen"><h2>Diese Papiere brauchen wir</h2><table>
+<tr><th scope="row">Grundbuchauszug</th><td>Amtsgericht Ratingen</td><td>Eigentümer, Rechte, Lasten</td></tr>
+<tr><th scope="row">Energieausweis</th><td>Energieberater</td><td>Pflicht spätestens bei der Besichtigung</td></tr>
+<tr><th scope="row">Flurkarte</th><td>Katasteramt Kreis Mettmann</td><td>Grenzen und Lage</td></tr>
+<tr><th scope="row">Bauakte und Grundrisse</th><td>Bauaufsicht Stadt Ratingen</td><td>Genehmigter Stand</td></tr>
+<tr><th scope="row">Teilungserklärung</th><td>Hausverwaltung</td><td>Nur bei Eigentumswohnungen</td></tr>
+</table></section>
+</main>
+<footer class="fuss innen">
+  <div class="fuss-o">
+    <div><a class="marke" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a><p>Fiktives Maklerbüro in Ratingen.<br>Eine Demo-Seite, keine echten Angebote.</p></div>
+    <nav aria-label="Fußzeile"><a href="index.html#etagen">Haus am Angerbach</a><a href="expose.html">Portfolio-Mappe</a><a href="wert.html">Wertermittlung</a></nav>
+    <nav aria-label="Service"><a href="leistungen.html#grundstueck">Grundstück prüfen</a><a href="leistungen.html#verkaufen">Verkaufen</a><a href="leistungen.html#kaufen">Kaufkosten rechnen</a></nav>
+    <nav aria-label="Büro"><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="rechtliches.html">Impressum und Datenschutz</a></nav>
+  </div>
+  <div class="fuss-u"><p>Google, ImmoScout24, Instagram und LinkedIn: Der Betrieb ist erfunden, deshalb gibt es hier keine Bewertungsnote und keine Profile.</p><a href="../index.html">Zur bewegten Fassung</a></div>
+</footer>
+</body>
+</html>

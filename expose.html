@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portfolio-Mappe · ANGERHAUS Immobilien</title>
+<meta name="description" content="Acht Immobilien in Ratingen von 169.000 bis 895.000 €, jede mit Grundriss, 3D-Modell zum Durchgehen und Preis. Demo von ANGERHAUS Immobilien.">
+<link rel="stylesheet" href="css/base.css?v=87"><link rel="stylesheet" href="css/seiten.css?v=88"><link rel="stylesheet" href="css/mappe.css?v=87"><link rel="stylesheet" href="css/rundgang.css?v=87">
+</head>
+<body class="mappe">
+<header class="hd light">
+ <a class="logo" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a>
+ <nav class="nav"><a href="expose.html">Immobilien</a><a href="leistungen.html">Leistungen</a><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a class="btn" href="wert.html">Wert ermitteln</a></nav>
+</header>
+<main>
+<section class="mp" id="mp">
+ <div class="mp-b">
+  <picture class="mp-l" id="mpStart"><source media="(max-width:1080px) and (orientation:portrait)" srcset="img/mappe/start-m.webp?v=87"><img src="img/mappe/start.webp?v=87" alt="Portfolio-Mappe in hellgrauem Leinen mit ultramarinblauem Rücken" fetchpriority="high"></picture>
+  <canvas class="mp-3d" id="mp3d" aria-hidden="true"></canvas>
+  <div class="mp-t" data-s="0"><h1 class="serif">Unser Portfolio.</h1><p>Acht Objekte in Ratingen. Durch jedes können Sie hindurchgehen.</p></div>
+  <div class="mp-t" data-s="1"><h2 class="serif">Eine Vision auf Papier.</h2><p>Jede Immobilie beginnt mit einer klaren Idee und einem Plan im Maßstab 1:100.</p></div>
+  <div class="mp-t" data-s="2"><h2 class="serif">Pläne nehmen Form an.</h2><p>Aus Linien wird Raum, Wand für Wand.</p></div>
+  <div class="mp-t" data-s="3"><h2 class="serif">Räume werden erlebbar.</h2><p>Küche, Bad und fünf Zimmer, jedes mit Platz für echte Möbel.</p></div>
+  <div class="mp-t" data-s="4"><h2 class="serif">Fertig zum Einziehen.</h2><p>Ein Zuhause mit Garten und einem klaren Preis.</p></div>
+  <div class="mp-t" data-s="14"><h2 class="serif">Ihr nächstes Zuhause.</h2><p>Wir beraten Sie persönlich, regional und verlässlich.</p></div>
+  <!--L-->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="z-haus" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></symbol><symbol id="z-bett" viewBox="0 0 24 24"><path d="M3.500 19v-6.500h17V19M3.500 16.500h17M5.500 12.500V6h13v6.500M8 12.500v-2.500h3.500v2.500M12.500 12.500v-2.500H16v2.500"/></symbol><symbol id="z-garten" viewBox="0 0 24 24"><path d="M12 21v-8M12 16.500l3-2.500M7.500 15.500a4 4 0 0 1-1.300-7.600 5.900 5.900 0 0 1 11.600 0 4 4 0 0 1-1.300 7.600z"/></symbol><symbol id="z-balkon" viewBox="0 0 24 24"><path d="M4 20h16M4 13h16M6 13v7M10 13v7M14 13v7M18 13v7M8 13V4h8v9M12 4v9"/></symbol><symbol id="z-erker" viewBox="0 0 24 24"><path d="M3 6h4l2.500 11h5L17 6h4M9.500 17v3h5v-3M8.200 11.500h7.600"/></symbol><symbol id="z-treppe" viewBox="0 0 24 24"><path d="M3.500 20h4.200v-4h4.200v-4h4.200V8h4.400M3.500 13.500 12 5.500"/></symbol><symbol id="z-sonne" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-5h14v5M9 15v5M15 15v5M12 3v1.500M7.500 5l1 1M16.500 5l-1 1M8.500 11.500a3.500 3.500 0 0 1 7 0"/></symbol><symbol id="z-hof" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8.500 9h7v6h-7zM4 5l4.500 4M20 5l-4.500 4M4 19l4.500-4M20 19l-4.500-4"/></symbol><symbol id="z-bau" viewBox="0 0 24 24"><path d="M5 4.500h14v15H5zM5 9h14M9 3v3M15 3v3M8.500 13h3M8.500 16h6"/></symbol></svg>
+  <div class="mp-g" id="mpGrund"></div>
+  <nav class="mp-v" id="mpListe" aria-label="Alle Objekte"><div class="mp-vk"><b>8 Objekte in Ratingen</b><button type="button" id="mpZu" aria-label="Liste schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><ol>
+   <li><a href="#objekt-1" data-n="1"><i>1</i><span><b>Ratingen-Lintorf</b><small>Einfamilienhaus mit Garten</small></span><span><b>749.000 €</b><small>154 m² · 5 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-2" data-n="2"><i>2</i><span><b>Ratingen-Mitte</b><small>Etagenwohnung mit Balkon</small></span><span><b>476.000 €</b><small>84 m² · 3 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-3" data-n="3"><i>3</i><span><b>Ratingen-Mitte</b><small>Altbauwohnung mit Erker</small></span><span><b>589.000 €</b><small>112 m² · 4 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-4" data-n="4"><i>4</i><span><b>Ratingen-West</b><small>Maisonette mit Galerie</small></span><span><b>489.000 €</b><small>118 m² · 4 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-5" data-n="5"><i>5</i><span><b>Ratingen-Ost</b><small>Penthouse mit Dachterrasse</small></span><span><b>895.000 €</b><small>136 m² · 4 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-6" data-n="6"><i>6</i><span><b>Ratingen-Tiefenbroich</b><small>Doppelhaushälfte mit Garten</small></span><span><b>565.000 €</b><small>128 m² · 5 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-7" data-n="7"><i>7</i><span><b>Ratingen-Homberg</b><small>Bungalow mit Innenhof</small></span><span><b>698.000 €</b><small>142 m² · 4 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+   <li><a href="#objekt-8" data-n="8"><i>8</i><span><b>Ratingen-West</b><small>Apartment mit Loggia</small></span><span><b>169.000 €</b><small>38 m² · 1 <em class="l">Zimmer</em><em class="k">Zi.</em></small></span></a></li>
+  </ol></nav>
+  <button type="button" class="mp-h" id="mpLeiste" aria-expanded="false" aria-controls="mpListe"><span>8 Objekte in Ratingen</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <!--/L-->
+  <!--K-->
+  <button type="button" class="mp-tor" id="mpTor" tabindex="-1" aria-hidden="true"><span>Hineingehen</span></button>
+  <aside class="mp-k" data-s="4"><h3>Einfamilienhaus<br>Ratingen-Lintorf</h3><b>749.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>154 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>5 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-garten"/></svg>Garten und Terrasse</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 2019, Klasse A</span></li></ul><button type="button" class="btn mp-rein" data-n="1">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="7"><h2 class="serif">Wohnküche bis zum Balkon.</h2><p>Drei Zimmer im 2. Obergeschoss, das Bad hat ein Fenster.</p></div>
+  <aside class="mp-k" data-s="7"><h3>Etagenwohnung<br>Ratingen-Mitte</h3><b>476.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>84 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>3 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-balkon"/></svg>Balkon 9 m²</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 2014, Klasse B</span></li></ul><button type="button" class="btn mp-rein" data-n="2">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="8"><h2 class="serif">Altbau mit Erker.</h2><p>Stuck, Fischgrät und 3,20 m hohe Decken. Vier Zimmer an einem langen Flur.</p></div>
+  <aside class="mp-k" data-s="8"><h3>Altbauwohnung<br>Ratingen-Mitte</h3><b>589.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>112 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>4 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-erker"/></svg>Erker, Decken 3,20 m</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 1908, Klasse E</span></li></ul><button type="button" class="btn mp-rein" data-n="3">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="9"><h2 class="serif">Wohnen auf zwei Ebenen.</h2><p>Unten Wohnen und Küche, oben die Galerie mit Blick ins Wohnzimmer.</p></div>
+  <aside class="mp-k" data-s="9"><h3>Maisonette<br>Ratingen-West</h3><b>489.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>118 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>4 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-treppe"/></svg>Zwei Ebenen, Galerie</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 1998, Klasse C</span></li></ul><button type="button" class="btn mp-rein" data-n="4">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="10"><h2 class="serif">Terrasse auf drei Seiten.</h2><p>60 m² Dachterrasse vor jedem Wohnraum, dazu vier Zimmer und zwei Bäder.</p></div>
+  <aside class="mp-k" data-s="10"><h3>Penthouse<br>Ratingen-Ost</h3><b>895.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>136 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>4 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-sonne"/></svg>Dachterrasse 60 m²</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 2021, Klasse A</span></li></ul><button type="button" class="btn mp-rein" data-n="5">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="11"><h2 class="serif">Fünf Zimmer auf zwei Geschossen.</h2><p>Unten Wohnen bis zum Garten, oben schlafen alle auf einer Ebene.</p></div>
+  <aside class="mp-k" data-s="11"><h3>Doppelhaushälfte<br>Ratingen-Tiefenbroich</h3><b>565.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>128 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>5 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-garten"/></svg>Garten, zwei Geschosse</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 2012, Klasse B</span></li></ul><button type="button" class="btn mp-rein" data-n="6">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="12"><h2 class="serif">Alles auf einer Ebene.</h2><p>Vier Zimmer rund um einen verglasten Innenhof.</p></div>
+  <aside class="mp-k" data-s="12"><h3>Bungalow<br>Ratingen-Homberg</h3><b>698.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>142 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>4 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-hof"/></svg>Innenhof, ebenerdig</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 1974, saniert 2020, Klasse C</span></li></ul><button type="button" class="btn mp-rein" data-n="7">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <div class="mp-t" data-s="13"><h2 class="serif">38 m² zum Vermieten.</h2><p>Kochnische, Duschbad und Loggia. Für Kapitalanleger.</p></div>
+  <aside class="mp-k" data-s="13"><h3>Apartment<br>Ratingen-West</h3><b>169.000 €</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-haus"/></svg>38 m²<i> Wohnfläche</i></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bett"/></svg>1 Zimmer</li><li class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-balkon"/></svg>Loggia, Kochnische</li><li class="j"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z-bau"/></svg><span>Baujahr 1986, Klasse D</span></li></ul><button type="button" class="btn mp-rein" data-n="8">Durch die Räume gehen</button><a class="btn mp-frag" href="index.html#kontakt">Besichtigung anfragen</a></aside>
+  <!--/K-->
+  <aside class="mp-k mp-kk" data-s="14"><h3 class="serif">ANGERHAUS<em>Immobilien</em></h3><blockquote>„Kompetent, ehrlich und immer erreichbar.“<small>Beispiel · noch keine echte Bewertung</small></blockquote><a class="btn" href="index.html#kontakt">Jetzt Kontakt aufnehmen</a><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.200 4 5 5.200c-.6 6.900 6.900 14.400 13.800 13.800L20 15.800l-4-2.300-2 1.700c-2-.9-4.300-3.200-5.200-5.200l1.700-2z"/></svg>Beratung</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-5 6.500-8.300 6.500-11.200a6.500 6.500 0 0 0-13 0C5.500 12.700 7.500 16 12 21z"/><circle cx="12" cy="9.800" r="2.300"/></svg>Ratingen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="2.700"/><circle cx="5.700" cy="10" r="2"/><circle cx="18.300" cy="10" r="2"/><path d="M6.900 19.500c0-3.400 2-5.500 5.100-5.500s5.100 2.100 5.100 5.500zM2.500 18c0-2.500 1.100-4 3-4.200M21.500 18c0-2.500-1.100-4-3-4.200"/></svg>Persönlich</li></ul></aside>
+  <div class="load" id="mpLoad"><i></i></div>
+ </div>
+</section>
+</main>
+<footer class="fuss">
+ <div class="fuss-o">
+  <div><a class="logo" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a><p>Fiktives Maklerbüro in Ratingen.<br>Eine Demo-Seite, keine echten Angebote.</p></div>
+  <nav aria-label="Fußzeile"><a href="index.html#etagen">Haus am Angerbach</a><a href="expose.html">Portfolio-Mappe</a><a href="wert.html">Wertermittlung</a><a href="minimal/index.html">Ruhige Fassung</a></nav>
+  <nav aria-label="Service"><a href="leistungen.html#grundstueck">Grundstück prüfen</a><a href="leistungen.html#verkaufen">Verkaufen</a><a href="leistungen.html#kaufen">Kaufkosten rechnen</a></nav>
+  <nav aria-label="Büro"><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="rechtliches.html">Impressum und Datenschutz</a></nav>
+ </div>
+ <p class="fuss-u">Google, ImmoScout24, Instagram und LinkedIn: Der Betrieb ist erfunden, deshalb gibt es hier keine Bewertungsnote und keine Profile.</p>
+</footer>
+<div class="rg" id="rg" hidden></div>
+<script src="js/mappe.js?v=87"></script>
+<script src="js/menu.js?v=87"></script>
+</body>
+</html>

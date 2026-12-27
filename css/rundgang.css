@@ -1,0 +1,71 @@
+/* Begehung im Vollbild: Papierleiste wie ein Planrand, darüber Raumzettel und Grundriss. Keine Glasflächen */
+.rg-an{overflow:hidden;overscroll-behavior:none}
+.rg-an .mp-b>:not(.mp-3d){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .35s,visibility .35s}
+.rg-an .mp-3d{opacity:1}
+.rg-an .hd{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.rg{--pa:#f3f3f8;--ti:#14173a;--ra:20px;--lh:68px;--su:env(safe-area-inset-bottom,0px);position:fixed;z-index:80;inset:0;height:100dvh;color:var(--ti);font-size:16px;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.rg[hidden]{display:none}.rg.auf{pointer-events:auto}
+.rg button{font:inherit;color:inherit;cursor:pointer}
+.rg :focus-visible{outline:3px solid var(--ultra);outline-offset:2px}
+.rg-f{position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-3px!important}.greift .rg-f{cursor:grabbing!important}
+.rg:not(.tast) :focus-visible{outline:0}
+.rg svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* oben */
+.rg-o{position:absolute;left:max(var(--ra),env(safe-area-inset-left));right:max(var(--ra),env(safe-area-inset-right));top:max(var(--ra),env(safe-area-inset-top));display:flex;justify-content:space-between;gap:10px;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.auf .rg-o{opacity:1;transform:none}.rg-o>*{pointer-events:auto}.weiter .rg-o{opacity:0}
+.rg-k,.rg-ta{height:48px;background:var(--pa);border:0;border-radius:6px;box-shadow:0 8px 24px -12px rgba(20,23,58,.45)}
+.rg-k{display:inline-flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap;transition:color .2s}.rg-zur svg{width:22px;height:22px;stroke-width:1.600;margin-left:-4px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rg-r{display:flex;gap:10px;opacity:0;transition:opacity .35s}.da .rg-r{opacity:1}.rg:not(.da) .rg-r{pointer-events:none;visibility:hidden}
+.rg-tour span{min-width:4.9em;text-align:center}.rg-tour.an{background:var(--ultra);color:#fff}
+.rg-ta{display:flex;padding:2px}.rg-ta button{min-width:62px;padding:0 12px;border:0;background:none;border-radius:4px;transition:background .25s,color .25s}.rg-ta button[aria-pressed=true]{background:var(--ti);color:#fff}
+@media(hover:hover){.rg-k:not(.an):hover{color:var(--ultra)}.rg-zur:hover svg{transform:translateX(-4px)}.rg-ta button[aria-pressed=false]:hover{color:var(--ultra)}}
+/* unten: Planrand mit Räumen */
+.rg-u{position:absolute;left:0;right:0;bottom:0;transform:translateY(calc(100% + 240px));transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.da .rg-u{transform:none}
+.rg-l{position:relative;z-index:2;display:flex;align-items:stretch;height:calc(var(--lh) + var(--su));padding:0 calc(var(--pb,240px) + 30px) var(--su) max(var(--ra),env(safe-area-inset-left));background:var(--pa);overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;pointer-events:auto;box-shadow:0 -1px 0 rgba(20,23,58,.16)}
+.rg-l::-webkit-scrollbar{display:none}
+.rg-l b{align-self:center;flex:none;font-weight:500;font-size:14px;color:#53577a;padding:0 14px 0 18px}.rg-l b:first-child{padding-left:0}
+.rg-l button{position:relative;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:64px;padding:0 16px 0 0;margin-right:10px;border:0;background:none;text-align:left;line-height:1.25}
+.rg-l span{font-size:16.500px;white-space:nowrap}.rg-l i{font-style:normal;font-size:14px;color:#53577a;font-variant-numeric:tabular-nums}
+.rg-l button::before{content:"";position:absolute;left:0;right:16px;top:0;height:3px;background:var(--ultra);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rg-l [aria-current]::before{transform:none}.rg-l [aria-current],.rg-l [aria-current] i{color:#1b3bc4}
+.rg-l button:focus-visible{outline-offset:-3px}
+@media(hover:hover){.rg-l button:hover span{color:#1b3bc4}}
+/* Raumzettel und Grundriss stehen auf dem Planrand */
+.rg-z{position:absolute;left:max(var(--ra),env(safe-area-inset-left));bottom:calc(var(--lh) + var(--su));width:min(400px,calc(100vw - 2*var(--ra)));padding:20px 24px 22px;background:var(--pa);clip-path:inset(0 0 0 0);transform:translateY(101%);visibility:hidden;transition:transform .5s cubic-bezier(.4,0,.6,1),visibility .5s}
+.rg-z.an{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
+.rg-z h2{font-size:34px;font-weight:500;line-height:1.05;letter-spacing:-.01em;padding-right:86px}.rg-z b{position:absolute;right:24px;top:28px;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}
+.rg-z p{margin-top:8px;font-size:16.500px;line-height:1.42;text-wrap:pretty}.rg-z .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;border:0;border-radius:6px;color:#fff}.rg-z .zw{width:100%;min-height:48px;margin-top:6px;border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rg-pl{position:absolute;z-index:3;right:max(var(--ra),env(safe-area-inset-right));bottom:calc(14px + var(--su));padding:14px;background:var(--pa);box-shadow:0 14px 40px -18px rgba(20,23,58,.5),0 0 0 1px rgba(20,23,58,.12);pointer-events:auto}
+.rg-pl svg{display:block;--b:206px;width:min(var(--b),calc(196px*var(--v,1)));aspect-ratio:var(--v,1);overflow:visible}
+.rg-pl .r{fill:#fff;stroke:none;cursor:pointer;transition:fill .25s}.rg-pl .r.a{fill:#e2e6df}.rg-pl .r.an{fill:#cfd6fa}.rg-pl .w{fill:var(--ti);stroke:none;fill-rule:evenodd;pointer-events:none}
+.rg-pl .t{fill:#fff;stroke:none;pointer-events:none}.rg-pl .ich{pointer-events:none}.rg-pl .ich circle{fill:var(--ultra);stroke:#fff;stroke-width:.14}.rg-pl .ich .s{fill:var(--ultra);fill-opacity:.24;stroke:none}
+@media(hover:hover){.rg-pl .r:hover{fill:#e4e8fd}}
+/* Schilder an Türen und Treppe */
+.rg-s{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rg-s button{position:absolute;left:0;top:0;height:48px;min-width:48px;padding:0;border:0;background:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.rg-s .an{opacity:1;visibility:visible;pointer-events:auto}.rg:not(.da) .rg-s{opacity:0;visibility:hidden}
+.rg-s span{display:block;padding:0 12px;line-height:32px;font-size:15px;white-space:nowrap;background:var(--pa);border-top:2px solid var(--ultra);transition:background .2s,color .2s}
+.rg-s .hell span{background:var(--ultra);color:#fff}
+@media(hover:hover){.rg-s button:hover span{background:var(--ultra);color:#fff}}
+.rg-sch{position:absolute;left:0;top:0;padding:0 12px;line-height:34px;font-size:15px;white-space:nowrap;background:var(--ti);color:#fff;opacity:0;pointer-events:none;transition:opacity .15s}.rg-sch.an{opacity:1}.rg:not(.da) .rg-sch{opacity:0}
+.rg-hin{position:absolute;left:50%;top:calc(max(var(--ra),env(safe-area-inset-top)) + 74px);transform:translate(-50%,-8px);padding:11px 18px;background:var(--ti);color:#fff;font-size:16px;line-height:1.35;text-align:center;width:max-content;max-width:calc(100vw - 40px);opacity:0;visibility:hidden;transition:.4s;pointer-events:none}.rg-hin.an{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* Laden */
+.rg-la{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:0;transition:opacity .4s}.rg-la i{display:block;height:100%;width:0;background:var(--ultra);transition:width .3s}.laedt .rg-la{opacity:1;z-index:5}
+.rg-d{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#e4e6ee;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}.rg-d.an{opacity:1;visibility:visible}.rg-d.leer p{display:none}.rg-d p{text-align:center;padding:0 24px}.rg-d b{display:block;font-weight:500;font-size:clamp(30px,4vw,54px);line-height:1.1}.rg-d span{display:block;margin-top:10px;color:#43476b}.rg-d.an~.rg-o,.rg-o{z-index:6}
+/* Handy hochkant */
+@media(max-width:760px) and (orientation:portrait){
+ .rg{--ra:14px;--lh:60px}.rg-k{padding:0 14px}.rg-zur span{display:none}.rg-zur{width:48px;justify-content:center;padding:0}.rg-zur svg{margin:0}.rg-r{gap:8px}.rg-ta button{min-width:56px;padding:0 9px}
+ .rg-l{padding-right:20px}.rg-l span{font-size:16px}
+ .rg-pl{bottom:calc(var(--lh) + var(--su) + 12px);padding:9px}.rg-pl svg{--b:112px;width:min(112px,calc(118px*var(--v,1)))}
+ .rg-z{width:calc(100vw - 28px - 142px);padding:14px 16px 15px}.rg-z h2{font-size:25px;padding:0}.rg-z b{position:static;display:block;margin-top:3px;font-size:15px}.rg-z p{margin-top:5px;font-size:15px;line-height:1.36}.rg-z.fertig{width:calc(100vw - 28px);z-index:4}
+ .rg-hin{top:auto;bottom:calc(var(--lh) + var(--su) + 170px);font-size:15px}
+}
+/* Handy quer */
+@media(max-height:500px) and (orientation:landscape){
+ .rg{--ra:12px;--lh:50px}.rg-k,.rg-ta{height:46px}.rg-ta{padding:1px}.rg-l span{font-size:15px;line-height:1.15}.rg-l i{line-height:1.15}.rg-l{padding-right:180px}
+ .rg-pl{padding:8px;bottom:calc(8px + var(--su))}.rg-pl svg{--b:140px;width:min(140px,calc(118px*var(--v,1)))}
+ .rg-z{width:300px;padding:12px 16px 12px}.rg-z h2{font-size:23px;padding-right:64px}.rg-z b{right:16px;top:15px;font-size:15px}.rg-z p{font-size:15px;line-height:1.32;margin-top:4px}.rg-z .btn{min-height:44px;margin-top:8px}.rg-z .zw{min-height:44px;margin-top:0}
+ .rg-hin{top:66px;font-size:15px;padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){.rg *,.rg{transition-duration:.01s!important}.rg-d{transition-duration:.25s!important}}

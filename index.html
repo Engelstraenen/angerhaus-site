@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ANGERHAUS Immobilien · Neubauwohnungen und Makler in Ratingen</title>
+<meta name="description" content="Acht Neubauwohnungen Am Angerbach: Haus beim Entstehen zusehen, Etagen auseinanderziehen, Wohnung wählen.">
+<link rel="preload" as="image" href="img/anfang/0-d.webp?v=80" media="(min-aspect-ratio:1/1) and (min-height:501px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/anfang/0-m.webp?v=80" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css?v=80"><link rel="stylesheet" href="css/seiten.css?v=88"><link rel="stylesheet" href="css/uebergang.css?v=82">
+</head>
+<body>
+<header class="hd" id="hd">
+ <a class="logo" href="#top"><b>ANGERHAUS</b><span>Immobilien</span></a>
+ <nav class="nav"><a href="expose.html">Immobilien</a><a href="leistungen.html">Leistungen</a><a href="ueber-uns.html">Über uns</a><a href="#kontakt">Kontakt</a><a class="btn" href="#wert">Wert ermitteln</a></nav>
+</header>
+
+<!-- Panel 1-4: Vom Grundstück zum Haus, eine durchgehende 3D-Szene -->
+<section class="scene film" id="top" data-scene="bau">
+ <div class="stage">
+  <picture class="bau"><source media="(max-aspect-ratio:1/1)" srcset="img/anfang/0-m.webp?v=80"><source media="(max-height:500px)" srcset="img/anfang/0-q.webp?v=80"><img class="on" src="img/anfang/0-d.webp?v=80" alt="Leeres Baugrundstück über einem See bei Abendsonne, eine blaue Linie zeichnet die Grenze" fetchpriority="high"></picture>
+  <picture class="bau"><source media="(max-aspect-ratio:1/1)" data-srcset="img/anfang/1-m.webp?v=80"><img data-src="img/anfang/1-d.webp?v=80" alt=""></picture>
+  <picture class="bau"><source media="(max-aspect-ratio:1/1)" data-srcset="img/anfang/2-m.webp?v=80"><img data-src="img/anfang/2-d.webp?v=80" alt=""></picture>
+  <picture class="bau"><source media="(max-aspect-ratio:1/1)" data-srcset="img/anfang/3-m.webp?v=80"><img data-src="img/anfang/3-d.webp?v=80" alt=""></picture>
+  <picture class="bau"><source media="(max-aspect-ratio:1/1)" data-srcset="img/anfang/4-m.webp?v=80"><img data-src="img/anfang/4-d.webp?v=80" alt=""></picture>
+  <div class="copy">
+   <div class="step on" data-i="0"><h1 class="serif">Die Blaupause</h1><p>Aus Grundstücken werden Lebensräume.</p><a class="more" href="leistungen.html#grundstueck">Grundstück anbieten →</a></div>
+   <div class="step" data-i="1"><h2 class="serif">Visionen<br>nehmen Form an.</h2></div>
+   <div class="step" data-i="2"><h2 class="serif">Aus Plänen<br>wird Wirklichkeit.</h2></div>
+   <div class="step" data-i="3"><h2 class="serif">Mehr als<br>Quadratmeter.</h2><p>8 Wohnungen · Am Angerbach, Ratingen</p><a class="more" href="#etagen">Wohnung wählen →</a></div>
+  </div>
+  <div class="papierblende" id="papierblende"></div>
+  <picture class="still" id="hausOffen"><source media="(max-aspect-ratio:1/1)" data-srcset="img/anfang/offen-m.webp?v=80"><img data-src="img/anfang/offen-d.webp?v=80" alt="Mehrfamilienhaus mit vier Etagen, die einzeln übereinander schweben und den Blick in die eingerichteten Wohnungen freigeben" loading="lazy"></picture>
+  <canvas id="haus3d" aria-hidden="true"></canvas>
+  <div class="haus" id="haus" role="group" aria-label="Wohnungen im Haus"></div>
+  <p class="auftakt serif" aria-hidden="true">Durchdachte<br>Perspektiven.</p>
+  <div class="etwahl">
+   <h2 class="serif">Durchdachte<br>Perspektiven.</h2>
+   <div class="wahl" id="wahl" role="group" aria-label="Wohnung wählen"></div>
+  </div>
+  <div class="karte" id="karte" aria-live="polite"></div>
+  <!-- Panel 5: Die Kamera fliegt in Wohnung 2.1, aus dem 3D-Wohnzimmer wird das Foto; seine Plan-Linien werden zum Diagramm -->
+  <div class="raumfoto" id="raumfoto"><picture><source media="(max-width:767px) and (orientation:portrait)" srcset="img/S5-wohnzimmer-m.webp"><img src="img/S5-wohnzimmer.webp" alt="Wohnzimmer mit Blick ins Grüne" loading="lazy"></picture></div>
+  <svg class="linien" id="linien" aria-hidden="true"></svg>
+  <div class="copy raumt" id="raumt"><h2 class="serif">Räume<br>für Ihr Leben.</h2><a class="more" href="wohnung.html?w=2.1">Wohnung 2.1 ansehen →</a></div>
+  <div class="load" id="bauLoad"><i></i></div>
+  <div class="hint">Scrollen</div>
+ </div>
+ <span class="anker" id="etagen"></span>
+</section>
+
+<!-- Panel 7 -->
+<section class="calc" id="rechner">
+ <span class="ziel" id="wert"></span>
+ <div class="calc-h"><div class="calc-b"><div class="in">
+  <div>
+   <h2 class="serif">Wert Ihrer Immobilie</h2>
+   <p style="color:var(--mute);margin-top:12px">Transparent. Regional. Fundiert.</p>
+   <label class="lab" for="qm">Wohnfläche</label>
+   <div class="val" id="qmv">120 m²</div>
+   <input type="range" id="qm" min="40" max="250" value="120">
+   <span class="lab">Geschätzter Marktwert</span>
+   <div class="res" id="res">€ 748.000</div>
+  </div>
+  <div>
+   <span class="lab" style="margin-top:0">Kaufpreise in Ratingen (€/m², Beispielwerte)</span>
+   <div class="chart" id="chart"></div>
+   <a class="more dark" href="wert.html">Ausführliche Wertermittlung →</a><p class="note">Rechner und Diagramm zeigen Beispielwerte.</p>
+  </div>
+ </div></div></div>
+</section>
+
+<!-- Panel 8 -->
+<section class="zh" id="zh">
+ <span class="ziel" id="zuhause"></span>
+ <div class="zh-b">
+  <div class="zh-g" id="zhG"></div>
+  <figure class="zh-h" id="zhH"><picture><source media="(max-width:767px)" srcset="img/zuhause-m.webp"><img src="img/zuhause.webp" alt="Gartenweg zu zwei hellen Mehrfamilienhäusern im Abendlicht" loading="lazy"></picture><figcaption><span>Ratingen</span><h2 class="serif">Zuhause<br>besser.</h2></figcaption></figure>
+  <nav class="zh-n" aria-label="Mehr entdecken"><a href="wert.html">Orte</a><a href="ueber-uns.html">Menschen</a><a href="leistungen.html">Werte</a><a href="expose.html">Zukunft</a></nav>
+ </div>
+</section>
+
+<!-- Panel 9 -->
+<section class="ct" id="ct">
+ <span class="ziel" id="kontakt"></span>
+ <div class="ct-b">
+ <div class="ct-o">
+  <div class="ct-t"><h2 class="serif">Wir sind<br>für Sie da.</h2><p>Persönlich. In Ratingen.</p>
+   <div class="ct-bild" id="ctBild" data-portraet="img/berater.webp" data-name="Ihre Beraterin in Ratingen"></div></div>
+  <form class="termin" id="termin">
+   <fieldset><legend>Worum geht es?</legend><div class="wahlen"><label><input type="radio" name="thema" value="Wohnung ansehen" checked><span>Wohnung ansehen</span></label><label><input type="radio" name="thema" value="Verkaufen"><span>Verkaufen</span></label><label><input type="radio" name="thema" value="Grundstück anbieten"><span>Grundstück anbieten</span></label></div></fieldset>
+   <fieldset><legend>Wann passt es?</legend><div class="wahlen tage" id="tage"></div><div class="wahlen"><label><input type="radio" name="zeit" value="10 Uhr" checked><span>10 Uhr</span></label><label><input type="radio" name="zeit" value="14 Uhr"><span>14 Uhr</span></label><label><input type="radio" name="zeit" value="17 Uhr"><span>17 Uhr</span></label></div></fieldset>
+   <div class="felder"><label>Name<input name="name" autocomplete="name" required></label><label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label></div>
+   <button class="btn" type="submit">Termin anfragen</button><p class="klein" id="terminI" aria-live="polite">Demo: Ihre Eingaben bleiben im Browser und werden nicht gesendet.</p>
+  </form>
+ </div>
+ <div class="rev"><span>Beispiel · noch keine echte Bewertung</span><q>Kompetent, ehrlich und immer erreichbar.</q></div>
+ </div>
+</section>
+<footer class="fuss">
+ <div class="fuss-o">
+  <div><a class="logo" href="index.html"><b>ANGERHAUS</b><span>Immobilien</span></a><p>Fiktives Maklerbüro in Ratingen.<br>Eine Demo-Seite, keine echten Angebote.</p></div>
+  <nav aria-label="Fußzeile"><a href="index.html#etagen">Haus am Angerbach</a><a href="expose.html">Portfolio-Mappe</a><a href="wert.html">Wertermittlung</a><a href="minimal/index.html">Ruhige Fassung</a></nav>
+  <nav aria-label="Service"><a href="leistungen.html#grundstueck">Grundstück prüfen</a><a href="leistungen.html#verkaufen">Verkaufen</a><a href="leistungen.html#kaufen">Kaufkosten rechnen</a></nav>
+  <nav aria-label="Büro"><a href="ueber-uns.html">Über uns</a><a href="index.html#kontakt">Kontakt</a><a href="rechtliches.html">Impressum und Datenschutz</a></nav>
+ </div>
+ <p class="fuss-u">Google, ImmoScout24, Instagram und LinkedIn: Der Betrieb ist erfunden, deshalb gibt es hier keine Bewertungsnote und keine Profile.</p>
+</footer>
+
+<script>
+const hd=document.getElementById('hd');
+const buehne=document.querySelector('#top .stage'),zh=document.getElementById('zh'),wert=document.getElementById('wert');
+// Kopfzeile: über Bild und 3D durchsichtig, hell oder dunkel je nach Untergrund; nur wo Text darunter durchläuft, ein weicher Papierverlauf
+function tick(){
+ const k=buehne.classList,bild=zh.classList.contains('bild'),text=!bild&&(k.contains('fertig')||wert.getBoundingClientRect().top<80);
+ hd.classList.toggle('light',!bild&&(text||(k.contains('papier')||k.contains('weg'))&&!k.contains('dunkel')&&!k.contains('draussen')));hd.classList.toggle('lesen',text);
+}
+addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});tick();window.kopf=tick;
+
+// calc
+const qm=document.getElementById('qm'),fmt=n=>'€ '+Math.round(n/1000).toLocaleString('de-DE')+'.000';
+qm.oninput=()=>{document.getElementById('qmv').textContent=qm.value+' m²';document.getElementById('res').textContent=fmt(qm.value*6230)};
+// chart
+const data=[[2020,4380],[2021,4870],[2022,5420],[2023,5790],[2024,6230]],ch=document.getElementById('chart');
+data.forEach(([y,v],k)=>{const b=document.createElement('div');b.className='bar'+(k===4?' last':'');b.innerHTML=`<span>${y}</span>${k===4?'<i>6.230 €</i>':''}`;b.dataset.h=v/6230*100;ch.appendChild(b)});
+</script>
+<script src="js/wohnungen.js?v=80"></script>
+<script src="js/etagen.js?v=80"></script>
+<script src="js/raum.js?v=80"></script>
+<script src="js/anfang.js?v=80"></script>
+<script src="js/termin.js?v=80"></script>
+<script src="js/menu.js?v=80"></script>
+<script src="js/zuhause.js?v=80"></script>
+</body>
+</html>
