@@ -18,7 +18,7 @@
   // ---------- Objektliste
   function markiere(n) {
     if (n === aktiv) return; aktiv = n; zeilen.forEach((z, i) => i + 1 === n ? z.setAttribute('aria-current', 'true') : z.removeAttribute('aria-current'));
-    leiste.firstElementChild.innerHTML = n ? `<b>Objekt ${n} von ${ANZ}</b><i> · </i><em>${zeilen[n - 1].querySelector('b').textContent} · ${zeilen[n - 1].querySelectorAll('b')[1].textContent}</em>` : `<b>${ANZ} Objekte</b> in Ratingen ansehen`;
+    leiste.firstElementChild.innerHTML = n ? `<b>Objekt ${n} von ${ANZ}</b><i> · </i><em>${originalText(zeilen[n - 1].querySelector('b'))} · ${originalText(zeilen[n - 1].querySelectorAll('b')[1])}</em>` : `<b>${ANZ} Objekte</b> in Ratingen ansehen`;
   }
   function blatt(auf, zurueck = true) {                                // Handy: Liste als Blatt von unten
     sec.classList.toggle('offen', auf); leiste.setAttribute('aria-expanded', auf); if (auf) (liste.querySelector('[aria-current]') || zeilen[0]).focus({ preventScroll: true }); else if (zurueck) leiste.focus({ preventScroll: true });
@@ -57,7 +57,7 @@
 
   // ---------- Begehung
   let tour = null, tourLaedt = null, drinnen = 0, zurueckNach = null, nachSprung = null, warte = 0, gemerkt = false; const geht3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2') && typeof DecompressionStream !== 'undefined'; } catch { return false; } })(); sec.classList.toggle('kann', geht3d);
-  const NAMEN = n => { const z = zeilen[n - 1]; return `${z.querySelector('small').textContent}`; }, still = an => { for (const e of [document.querySelector('.hd'), document.querySelector('.fuss'), liste, leiste, ...sec.querySelectorAll('.mp-k,.mp-t')]) if (e) e.inert = an; };
+  const NAMEN = n => { const z = zeilen[n - 1]; return `${originalText(z.querySelector('small'))}`; }, still = an => { for (const e of [document.querySelector('.hd'), document.querySelector('.fuss'), liste, leiste, ...sec.querySelectorAll('.mp-k,.mp-t')]) if (e) e.inert = an; };
   function deckel(name) { rg.hidden = false; rg.innerHTML = `<div class="rg-d an"><p><b class="serif">${name}</b><span>wird geöffnet</span></p></div>`; document.documentElement.classList.add('rg-an'); }
   function aufgeben() { zurueckNach = null; if (drinnen || !tour) { rg.hidden = true; document.documentElement.classList.remove('rg-an'); } drinnen = 0; still(false); }
   const holTour = () => tour ? Promise.resolve(tour) : tourLaedt ||= drei.begehung({ flaeche: rg, ruhig, melde: {
@@ -103,7 +103,7 @@
   }
   async function an() {
     const c = document.createElement('canvas'); if (!c.getContext('webgl2') || typeof DecompressionStream === 'undefined') throw 0; const i = bar.firstElementChild; i.style.width = '12%';
-    const m = await import('./mappe3d/mappe.js?v=87'); i.style.width = '30%';
+    const m = await import('./mappe3d/mappe.js?v=90'); i.style.width = '30%';
     const d = await m.start({ canvas: $('mp3d'), buehne: b, klein, onVerlust: verlust, stufen: n => { i.style.width = 40 + n * 15 + '%'; } });
     if (bilder) { await d.rest; for (const j in bilder) bilder[j].remove(); bilder = null; }
     drei = d; window.mappe3d = d; sec.classList.add('drei'); rolle();

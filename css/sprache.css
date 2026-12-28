@@ -1,0 +1,18 @@
+/* Umschalter Deutsch/Englisch in der Kopfzeile */
+.sprache-laedt body{visibility:hidden}
+.sprache{display:flex;align-items:center;gap:0;height:44px;margin:0 0 0 28px;padding:0;border:0;background:none;color:inherit;font:500 15px/1 "Helvetica Neue",Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.sprache span{display:grid;place-items:center;min-width:34px;height:28px;border:1px solid currentColor;opacity:.72;transition:opacity .2s}
+.sprache span+span{border-left:0}
+.sprache span:first-child{border-radius:5px 0 0 5px}.sprache span:last-child{border-radius:0 5px 5px 0}
+.sprache:hover span{opacity:1}
+.sprache:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+html[lang=de] .sprache span:first-child,html[lang=en] .sprache span:last-child{opacity:1;box-shadow:inset 0 -3px 0 currentColor}
+@media(min-width:901px){.hd .nav{margin-left:auto}.kopf nav{margin-left:auto}.kopf .sprache{margin-left:0}}
+@media(max-width:480px){.hd .nav .btn{display:none}.hd .sprache{margin-left:auto}}
+.hd .btn{white-space:nowrap}
+@media(max-width:900px){
+ .sprache{position:relative;z-index:12;margin-left:4px;min-width:44px;justify-content:center}
+ .kopf .sprache{margin-left:auto;margin-right:-22px}
+ .sprache span,.sprache span+span{border:1px solid currentColor;border-radius:5px;opacity:1;box-shadow:none!important}
+ html[lang=de] .sprache span:first-child,html[lang=en] .sprache span:last-child{display:none}
+}

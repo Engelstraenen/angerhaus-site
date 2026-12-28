@@ -4,7 +4,7 @@
   const knopf = document.createElement('button'), menue = document.createElement('div');
   knopf.className = 'menueknopf'; knopf.type = 'button'; knopf.innerHTML = '<i></i><i></i>'; knopf.setAttribute('aria-controls', 'menue');
   menue.className = 'menue'; menue.id = 'menue'; menue.hidden = true; menue.innerHTML = '<nav aria-label="Menü"></nav><p>Persönlich. In Ratingen.</p>';
-  menue.firstChild.innerHTML = [['Das Haus', (start ? '' : 'index.html') + '#etagen'], ...[...kopf.querySelectorAll('nav a')].map(a => [a.textContent, a.getAttribute('href')])].map(([t, h]) => `<a href="${h}">${t}</a>`).join('');
+  menue.firstChild.innerHTML = [['Das Haus', (start ? '' : 'index.html') + '#etagen'], ...[...kopf.querySelectorAll('nav a')].map(a => [originalText(a), a.getAttribute('href')])].map(([t, h]) => `<a href="${h}">${t}</a>`).join('');
   const schalte = auf => {
     menue.hidden = !auf; wurzel.classList.toggle('menue-auf', auf);
     knopf.setAttribute('aria-expanded', auf); knopf.setAttribute('aria-label', auf ? 'Menü schließen' : 'Menü öffnen');
